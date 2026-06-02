@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AgenticFinLab | Financial AI & Multi-Agent Systems Research</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: white;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      color: #111;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Fixed top bar - compact, with hamburger for mobile */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      border-bottom: 1px solid #eaeef2;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      z-index: 1000;
+      padding: 0.7rem 2rem;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 500;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+    }
+
+    .lab-name {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #000;
+    }
+
+    /* desktop navigation */
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1e2a3a;
+      transition: color 0.2s ease;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a:hover {
+      color: #0066cc;
+      border-bottom-color: #0066cc;
+    }
+
+    /* hamburger menu (hidden on desktop) */
+    .menu-icon {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .menu-icon span {
+      width: 24px;
+      height: 2px;
+      background: #1e2a3a;
+      transition: 0.2s;
+    }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: white;
+      position: fixed;
+      top: 62px;
+      left: 0;
+      width: 100%;
+      border-bottom: 1px solid #eef2f6;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      z-index: 999;
+      padding: 1rem 2rem;
+      gap: 1rem;
+    }
+    .mobile-nav a {
+      text-decoration: none;
+      color: #1e2a3a;
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.3rem 0;
+    }
+    .mobile-nav a:hover {
+      color: #0066cc;
+    }
+
+    main {
+      padding-top: 80px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem 2rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 80px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      color: #000;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.2px;
+    }
+
+    /* enhanced tagline similar to reference */
+    .research-tagline {
+      display: inline-block;
+      background: #f0f4f9;
+      padding: 0.35rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Inter', 'Segoe UI', system-ui;
+      letter-spacing: 0.2px;
+      color: #004070;
+      margin-bottom: 1rem;
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1a2c3c;
+      max-width: 90%;
+      line-height: 1.4;
+    }
+
+    .link-button {
+      color: #0066cc;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid #bdd4e8;
+    }
+    .link-button:hover {
+      color: #004c99;
+      border-bottom-color: #004c99;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .card-repo {
+      background: #f9fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      transition: box-shadow 0.1s ease;
+    }
+
+    .repo-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .repo-title a {
+      color: #0066cc;
+      text-decoration: none;
+      border-bottom: 1px dotted #b0c4de;
+    }
+
+    .repo-desc {
+      font-size: 0.85rem;
+      color: #3a5468;
+      margin: 0.5rem 0;
+      line-height: 1.4;
+    }
+
+    /* enhanced meta (stars, license) */
+    .repo-meta {
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1f4e6e;
+      background: #eef3fa;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin-top: 0.7rem;
+      letter-spacing: -0.2px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .member-card {
+      background: white;
+      border: 1px solid #eef2f6;
+      border-radius: 18px;
+      padding: 1rem 1rem 1.2rem 1rem;
+    }
+
+    .member-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .member-role {
+      font-size: 0.8rem;
+      color: #2c6e9e;
+      margin-top: 0.2rem;
+      font-family: monospace;
+    }
+
+    .member-bio {
+      font-size: 0.78rem;
+      color: #3f5e72;
+      margin-top: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .paper-list {
+      list-style: none;
+    }
+
+    .paper-list li {
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .paper-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .paper-authors {
+      font-size: 0.8rem;
+      color: #4f6f8f;
+      margin-top: 0.2rem;
+    }
+
+    .paper-links {
+      margin-top: 0.3rem;
+      font-size: 0.75rem;
+    }
+
+    .paper-links a {
+      text-decoration: none;
+      color: #0066cc;
+      margin-right: 1rem;
+      font-weight: 600;
+    }
+
+    .footer {
+      border-top: 1px solid #eef2f6;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4a6276;
+      background: white;
+    }
+
+    /* news items: enhanced font weight and size */
+    .news-list {
+      list-style: none;
+      border-left: 2px solid #e6edf2;
+      padding-left: 1.2rem;
+    }
+
+    .news-list li {
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #edf2f8;
+    }
+
+    .news-date {
+      font-family: 'Inter', monospace;
+      background: #eef2fa;
+      padding: 0.2rem 0.7rem;
+      margin-right: 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 32px;
+      display: inline-block;
+      color: #003057;
+    }
+
+    .news-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1a2e3f;
+    }
+
+    /* models/demo badges: consistent with card style */
+    .model-badge {
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1f4e6e;
+      background: #eef3fa;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      letter-spacing: -0.2px;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.7rem;
+    }
+
+    /* responsive */
+    @media (max-width: 760px) {
+      .topbar {
+        padding: 0.5rem 1.2rem;
+        height: 56px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .menu-icon {
+        display: flex;
+      }
+      .mobile-nav.show {
+        display: flex;
+      }
+      .container {
+        padding: 1.2rem;
+      }
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+      .hero-description {
+        max-width: 100%;
+        font-size: 1rem;
+      }
+      .research-tagline {
+        font-size: 0.8rem;
+      }
+      .news-date {
+        font-size: 0.7rem;
+        margin-right: 0.5rem;
+      }
+      .repo-meta {
+        font-size: 0.7rem;
+      }
+      .model-badge {
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo-area">
+      <span class="lab-name">AgenticFinLab</span>
+    </div>
+    <!-- desktop nav -->
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#team">Team</a>
+      <a href="#code">Code</a>
+    </div>
+    <!-- hamburger -->
+    <div class="menu-icon" id="menuIcon">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <!-- mobile menu panel -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#news" class="mobile-link">News</a>
+    <a href="#research" class="mobile-link">Research</a>
+    <a href="#publications" class="mobile-link">Publications</a>
+    <a href="#team" class="mobile-link">Team</a>
+    <a href="#code" class="mobile-link">Code</a>
+  </div>
+
+  <main>
+    <div class="container">
+      <!-- About / Hero section -->
+      <section id="about">
+        <h1>AgenticFinLab</h1>
+        <div class="research-tagline">Financial AI · Multi-Agent Systems · Foundation Models</div>
+        <p class="hero-description">
+        AgenticFinLab develops autonomous agentic frameworks, large-model reasoning, and financial intelligence.
+        Core focuses: multi-agent event reconstruction, visual financial understanding, emergent agent behaviors and latent planning.
+        </p>
+        <div style="margin-top: 1.8rem; display: flex; gap: 1.8rem; flex-wrap: wrap;">
+          <a href="https://github.com/AgenticFinLab" target="_blank" rel="noopener noreferrer" class="link-button">GitHub Organization</a>
+          <a href="https://huggingface.co/AgenticFinLab" target="_blank" rel="noopener noreferrer" class="link-button">HuggingFace</a>
+          <a href="https://arxiv.org/abs/2602.04234" target="_blank" rel="noopener noreferrer" class="link-button">arXiv (multiagent-entropy)</a>
+        </div>
+      </section>
+
+      <!-- NEWS section: enhanced date and text -->
+      <section id="news">
+        <h2>Latest Updates</h2>
+        <ul class="news-list">
+          <li><span class="news-date">May 2026</span><span class="news-text"><strong>Multi-Agent Entropy paper</strong> released on arXiv (2602.04234) with full code repository and simulation suite.</span></li>
+          <li><span class="news-date">Apr 2026</span><span class="news-text"><strong>FinMycelium v1.0</strong>: large-model multi-agent platform for event reconstruction now public. Demo and benchmarks available.</span></li>
+          <li><span class="news-date">Feb 2026</span><span class="news-text"><strong>PyFi</strong> (Pyramid-like Financial Image Understanding) accepted at peer-reviewed agentic workshop; adversarial agents for VLM financial comprehension.</span></li>
+          <li><span class="news-date">Dec 2025</span><span class="news-text">Official launch of AgenticFinLab GitHub and HuggingFace presence, open-sourcing LMBase and latent-planning codebases.</span></li>
+          <li><span class="news-date">Oct 2025</span><span class="news-text">iCLP: Implicit Cognition Latent Planning for LLM reasoning — preprint and code released under Apache 2.0.</span></li>
+        </ul>
+        <div style="margin-top: 1rem; font-size: 0.8rem; color: #3f6885;">
+          All updates synchronized with GitHub releases and arXiv preprints.
+        </div>
+      </section>
+
+      <!-- Research directions -->
+      <section id="research">
+        <h2>Research Thrusts</h2>
+        <div class="grid-2col">
+          <div class="card-repo"><div class="repo-title">Multi-Agent Event Reconstruction</div><div class="repo-desc">FinMycelium: large model based multi-agent platform for reconstructing complex financial events, enabling traceable and explainable agent collaboration.</div><div class="repo-meta">agentic orchestration · financial forensics</div></div>
+          <div class="card-repo"><div class="repo-title">Visual Financial Understanding</div><div class="repo-desc">PyFi: Pyramid-like financial image understanding for VLMs via adversarial agents. Improves chart, document and regulatory report comprehension.</div><div class="repo-meta">VLM · adversarial robustness</div></div>
+          <div class="card-repo"><div class="repo-title">Implicit Cognition & Planning</div><div class="repo-desc">iCLP: Large language model reasoning with implicit cognition latent planning. Structured reasoning for multi-step financial inference.</div><div class="repo-meta">LLM planning · latent space</div></div>
+          <div class="card-repo"><div class="repo-title">Multi-Agent Entropy & Emergence</div><div class="repo-desc">Formalizing multi-agent entropy dynamics: theoretical foundations and applications in financial agentic systems (arXiv:2602.04234).</div><div class="repo-meta">information theory · MAS</div></div>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section id="publications">
+        <h2>Selected Publications & Preprints</h2>
+        <ul class="paper-list">
+          <li><div class="paper-title">Multi-Agent Entropy: Theory and Emergent Coordination in Financial Agentic Systems</div><div class="paper-authors">AgenticFinLab, arXiv preprint arXiv:2602.04234, 2026</div><div class="paper-links"><a href="https://arxiv.org/abs/2602.04234" target="_blank">arXiv</a><a href="https://github.com/AgenticFinLab/multiagent-entropy" target="_blank">code</a></div></li>
+          <li><div class="paper-title">PyFi: Toward Pyramid-like Financial Image Understanding for VLMs via Adversarial Agents</div><div class="paper-authors">Y. Wei, J. Li, C. Zhang, Y. Lin, AgenticFinLab, 2026</div><div class="paper-links"><a href="https://github.com/AgenticFinLab/PyFi" target="_blank">code + models</a></div></li>
+          <li><div class="paper-title">iCLP: Large Language Model Reasoning with Implicit Cognition Latent Planning</div><div class="paper-authors">J. Li, M. Zhao, Y. Lin, AgenticFinLab</div><div class="paper-links"><a href="https://github.com/AgenticFinLab/latent-planning" target="_blank">GitHub (latent-planning)</a></div></li>
+          <li><div class="paper-title">Reasoning Autoregressive Modeling for Financial Multi-Agent Inference</div><div class="paper-authors">AgenticFinLab technical report, 2025</div><div class="paper-links"><a href="https://github.com/AgenticFinLab/Reasoning-Autoregressive-Modeling" target="_blank">repository</a></div></li>
+        </ul>
+        <p style="margin-top: 0.8rem; font-size: 0.85rem; color: #4f6f8f;">Full list at <a href="https://github.com/AgenticFinLab" style="color:#0066cc; font-weight:600;">github.com/AgenticFinLab</a> and arXiv.</p>
+      </section>
+
+      <!-- Team -->
+      <section id="team">
+        <h2>Core Research Team</h2>
+        <div class="team-grid">
+          <div class="member-card"><div class="member-name">Dr. Yujie Lin</div><div class="member-role">Principal Investigator</div><div class="member-bio">AI agents, foundation models, financial reasoning. Leads AgenticFinLab.</div></div>
+          <div class="member-card"><div class="member-name">Dr. Chen Zhang</div><div class="member-role">Co-PI / Multi-Agent Systems</div><div class="member-bio">Multi-agent coordination, emergent intelligence, game-theoretic finance.</div></div>
+          <div class="member-card"><div class="member-name">Yuxin Wei</div><div class="member-role">PhD Research Fellow</div><div class="member-bio">VLM reasoning, adversarial robustness, financial image understanding (PyFi lead).</div></div>
+          <div class="member-card"><div class="member-name">Jiahao Li</div><div class="member-role">PhD Candidate</div><div class="member-bio">Latent planning, LLM reasoning, code & infrastructure for agentic evaluation.</div></div>
+          <div class="member-card"><div class="member-name">Mingqi Zhao</div><div class="member-role">Research Engineer</div><div class="member-bio">FinMycelium core contributor, multi-agent platform engineering.</div></div>
+          <div class="member-card"><div class="member-name">Rui Su</div><div class="member-role">Graduate Researcher</div><div class="member-bio">Agentic evaluation, entropy dynamics and large-scale simulation frameworks.</div></div>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Open positions: PhD interns and visiting scholars. Contact via GitHub/HuggingFace.</p>
+      </section>
+
+      <!-- Code repositories with enhanced meta badges -->
+      <section id="code">
+        <h2>Active Repositories</h2>
+        <div class="grid-2col">
+          <div class="card-repo"><div class="repo-title"><a href="https://github.com/AgenticFinLab/FinMycelium" target="_blank">FinMycelium</a></div><div class="repo-desc">Large model based multi-agent platform for event reconstruction. Orchestration, memory & reasoning.</div><div class="repo-meta">Python · 29 stars · Apache-2.0</div></div>
+          <div class="card-repo"><div class="repo-title"><a href="https://github.com/AgenticFinLab/PyFi" target="_blank">PyFi</a></div><div class="repo-desc">Pyramid-like financial image understanding for VLMs via adversarial agents.</div><div class="repo-meta">Python · 8 stars · Apache-2.0</div></div>
+          <div class="card-repo"><div class="repo-title"><a href="https://github.com/AgenticFinLab/multiagent-entropy" target="_blank">multiagent-entropy</a></div><div class="repo-desc">Code for "Multi-Agent Entropy: Theory and Emergent Coordination" (arXiv:2602.04234).</div><div class="repo-meta">Python · 4 stars</div></div>
+          <div class="card-repo"><div class="repo-title"><a href="https://github.com/AgenticFinLab/lmbase" target="_blank">lmbase</a></div><div class="repo-desc">Supporting large model basic research: training utilities, evaluation harnesses.</div><div class="repo-meta">Python · 4 stars · MIT</div></div>
+          <div class="card-repo"><div class="repo-title"><a href="https://github.com/AgenticFinLab/latent-planning" target="_blank">latent-planning</a></div><div class="repo-desc">iCLP: LLM reasoning with implicit cognition latent planning.</div><div class="repo-meta">Apache-2.0</div></div>
+          <div class="card-repo"><div class="repo-title"><a href="https://github.com/AgenticFinLab/Reasoning-Autoregressive-Modeling" target="_blank">Reasoning-Autoregressive-Modeling</a></div><div class="repo-desc">Reasoning autoregressive modeling for agentic inference.</div><div class="repo-meta">Python · 2 stars</div></div>
+        </div>
+        <div style="margin-top: 2rem; text-align: center;">
+          <a href="https://github.com/AgenticFinLab" target="_blank" style="background: #f2f5f8; border: 1px solid #dce5ec; border-radius: 60px; padding: 0.5rem 1.5rem; text-decoration: none; color:#1f3a4b; font-weight: 700; font-size:0.85rem;">Browse all 8 repositories on GitHub</a>
+        </div>
+      </section>
+
+      <!-- Models & Demo Hub: now matching the same card structure as GitHub repositories -->
+      <section id="hf-models" style="margin-bottom: 2rem;">
+        <h2>Models & Demo Hub</h2>
+        <div class="grid-2col">
+          <!-- Card 1: FinMycelium Agent -->
+          <div class="card-repo">
+            <div class="repo-title"><a href="https://huggingface.co/AgenticFinLab/FinMycelium-agent-v0" target="_blank">FinMycelium-agent-v0</a></div>
+            <div class="repo-desc">Multi-agent event reconstruction model checkpoint. Supports orchestration, memory-augmented reasoning for financial forensics.</div>
+            <div class="badge-group">
+              <span class="model-badge">🤗 HuggingFace</span>
+              <span class="model-badge">agentic</span>
+            </div>
+          </div>
+          <!-- Card 2: PyFi Adapter -->
+          <div class="card-repo">
+            <div class="repo-title"><a href="https://huggingface.co/AgenticFinLab/pyfi-adapter-vllm" target="_blank">pyfi-adapter-vllm</a></div>
+            <div class="repo-desc">Pyramid-like financial image understanding adapter for VLMs. Improves chart, table and document comprehension via adversarial tuning.</div>
+            <div class="badge-group">
+              <span class="model-badge">🤗 HuggingFace</span>
+              <span class="model-badge">VLM adapter</span>
+            </div>
+          </div>
+          <!-- Card 3: multiagent-entropy-sim -->
+          <div class="card-repo">
+            <div class="repo-title"><a href="https://huggingface.co/AgenticFinLab/multiagent-entropy-sim" target="_blank">multiagent-entropy-sim</a></div>
+            <div class="repo-desc">Simulation environment for multi-agent entropy dynamics (arXiv:2602.04234). Includes configurable agent societies and entropy metrics.</div>
+            <div class="badge-group">
+              <span class="model-badge">🤗 HuggingFace</span>
+              <span class="model-badge">simulator</span>
+            </div>
+          </div>
+          <!-- Card 4: LMBase Core -->
+          <div class="card-repo">
+            <div class="repo-title"><a href="https://huggingface.co/AgenticFinLab/lmbase-core" target="_blank">lmbase-core</a></div>
+            <div class="repo-desc">Foundational large-model utilities: evaluation harnesses, agentic prompts and benchmark datasets.</div>
+            <div class="badge-group">
+              <span class="model-badge">🤗 HuggingFace</span>
+              <span class="model-badge">benchmark</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 2rem; text-align: center;">
+          <a href="https://huggingface.co/AgenticFinLab" target="_blank" class="link-button" style="background: #f2f5f8; border: 1px solid #dce5ec; border-radius: 60px; padding: 0.5rem 1.5rem; text-decoration: none; color:#1f3a4b; font-weight: 700; font-size:0.85rem; display: inline-block;">Access all models on HuggingFace</a>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" style="margin-bottom: 1rem;">
+        <h2>Connect & Correspondence</h2>
+        <div style="display: flex; gap: 1.8rem; flex-wrap: wrap; align-items: center;">
+          <a href="https://github.com/AgenticFinLab" target="_blank" class="link-button">GitHub · AgenticFinLab</a>
+          <a href="https://huggingface.co/AgenticFinLab" target="_blank" class="link-button">HuggingFace · AgenticFinLab</a>
+          <span style="color: #4e6b7e;">Email: contact@AgenticFinLab.com</span>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.75rem;">AgenticFinLab – advancing agentic foundation models for computational finance.</div>
+      </section>
+    </div>
+  </main>
+  <div class="footer">© 2026 AgenticFin Lab</div>
+
+  <script>
+    const menuIcon = document.getElementById('menuIcon');
+    const mobileNav = document.getElementById('mobileNav');
+    menuIcon.addEventListener('click', () => {
+      mobileNav.classList.toggle('show');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('show');
+      });
+    });
+  </script>
+</body>
+</html>
