@@ -1,0 +1,87 @@
+group:
+  name: "AgenticFin Lab"
+  logo:
+    light: ""
+    dark: ""
+  tagline: ""
+  affiliation: ""
+  description: ""
+  group_photo: ""
+  pi:
+    name: ""
+    title: "Assistant Professor"
+    url: "https://xxx.github.io"
+    photo: ""
+    email: ""
+  founded: 2025
+
+
+research-derections:
+  - title: ""
+    image: ""
+    text: ""
+    papers:
+      - ""
+      - ""
+      - ""
+      - ""
+      - ""
+      - ""
+  - title: ""
+    image: ""
+    text: ""
+    papers:
+      - ""
+      - ""
+      - ""
+      - ""
+      - ""
+      - ""
+
+people:
+  Faculty:
+    - name: ""
+      url: "https://xxx.github.io/"
+      photo: ""
+      role: "Assistant Professor"
+      note: ""
+
+    - name: ""
+      url: "https://xxx.github.io/"
+      photo: ""
+      role: "Assistant Professor"
+      note: ""
+
+
+  PhD students:
+    - name: ""
+      url: "https://xxx.github.io/"
+      photo: ""
+      role: ""
+      note: ""
+
+    - name: ""
+      url: "https://xxx.github.io/"
+      photo: ""
+      role: ""
+      note: ""
+
+
+  Collaborators:
+    - name: ""
+      url: "https://xxx.github.io/"
+      photo: ""
+      role: ""
+      note: ""
+
+
+
+join:
+  - ''
+
+news:
+  - date: "December 2026"
+    text: ''
+  - date: "December 2026"
+    text: ''
+
